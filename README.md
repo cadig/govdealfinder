@@ -151,25 +151,33 @@ starting 30 days back on the very first run.)
 
 ## Local development
 
-```
-# frontend
-cd web
-cp .env.example .env.local   # fill in VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
-npm install
-npm run dev
+This is an npm workspace (`web`, `scraper`, `notifier`). One install from the
+repo root pulls in all three:
 
-# scraper (manual local run)
-cd scraper
-cp .env.example .env
-npm install
-node --env-file=.env scrape.mjs
-
-# notifier (manual local run)
-cd notifier
-cp .env.example .env
-npm install
-node --env-file=.env notify.mjs
 ```
+npm install
+```
+
+Then, from the repo root:
+
+```
+cp web/.env.example web/.env.local        # fill in VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
+npm run dev                                # starts the frontend (Vite dev server)
+```
+
+To run the scraper or notifier manually (e.g. for the first backfill, or to
+test email sending) instead of waiting on their GitHub Actions cron:
+
+```
+cp scraper/.env.example scraper/.env       # fill in SAM_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+node --env-file=scraper/.env --run scrape -w scraper
+# or just: cd scraper && node --env-file=.env scrape.mjs
+
+cp notifier/.env.example notifier/.env     # fill in SUPABASE_*, RESEND_API_KEY, FROM_EMAIL, SITE_URL
+cd notifier && node --env-file=.env notify.mjs
+```
+
+`npm run build` (root) builds the frontend for deployment (`web/dist`).
 
 ## Rate-limit / quota safety notes
 

@@ -1,0 +1,15 @@
+{
+  "name": "govdealfinder",
+  "private": true,
+  "workspaces": [
+    "web",
+    "scraper",
+    "notifier"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "scrape": "npm run scrape -w scraper",
+    "notify": "npm run notify -w notifier"
+  }
+}
