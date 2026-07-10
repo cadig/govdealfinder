@@ -1,0 +1,13 @@
+{
+  "name": "govdealfinder-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scheduled job that pulls SAM.gov Opportunities into Supabase. Never called from the browser.",
+  "scripts": {
+    "scrape": "node scrape.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "govdealfinder-notifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scheduled job that emails confirmed subscribers about new matching opportunities.",
+  "scripts": {
+    "notify": "node notify.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4"
+  }
+}
