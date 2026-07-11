@@ -1,0 +1,28 @@
+# TODO: this file is NOT live. Copy it into .github/workflows/scrape.yml via
+# the GitHub web UI (Add file -> Create new file, path ".github/workflows/scrape.yml").
+# It lives here instead because the local `gh` CLI token lacks the OAuth
+# `workflow` scope, so `git push` is rejected for anything under
+# .github/workflows/. See TODO.md at the repo root for full instructions.
+name: Scrape SAM.gov opportunities
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours
+  workflow_dispatch: {}
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+        working-directory: scraper
+      - run: npm run scrape
+        working-directory: scraper
+        env:
+          SAM_API_KEY: ${{ secrets.SAM_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

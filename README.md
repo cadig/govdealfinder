@@ -79,12 +79,16 @@ full detail and comments.
 
 Everything below is free-tier. Approximate order to set them up:
 
-### 1. SAM.gov API key (required, free)
+### 1. SAM.gov API key (required, free, but not same-day)
 
-1. Create an account at https://sam.gov and go to your account's **API Keys**
-   section (under your profile, "Get API Key").
-2. Copy the key. This is a personal/non-federal key — it's rate-limited but
-   free and requires no approval process.
+1. Getting a SAM.gov developer/API key requires full entity registration on
+   SAM.gov as a legal business (this needs a UEI - Unique Entity ID), not
+   just a personal SAM.gov login. Budget real time for this - it is a
+   multi-step registration process, not an instant signup. Confirm current
+   requirements directly on sam.gov, since federal registration processes
+   change. See `TODO.md` for the note on this.
+2. Once registered, go to your account's **API Keys** section (under your
+   profile, "Get API Key") and copy the key.
 3. You will *not* put this in the frontend. It only ever lives in a GitHub
    Actions secret (`SAM_API_KEY`), used by `scraper/scrape.mjs`.
 
@@ -126,6 +130,11 @@ Either way, the resulting URL becomes `SITE_URL` for the notifier and the
 Edge Function's confirmation links.
 
 ### 5. GitHub Actions secrets (required for the two cron jobs)
+
+> **The two workflow files are not live yet.** They're checked into
+> `ops/workflows/` instead of `.github/workflows/` because of a token
+> permission issue when this repo was first pushed. See `TODO.md` for the
+> exact steps to make them live before the secrets below do anything.
 
 In the repo's **Settings → Secrets and variables → Actions**, add:
 
